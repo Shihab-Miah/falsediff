@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "falsediff"
+version = "1.0.0"
+description = "Zero-dependency deterministic auditor that catches silent AI failures in git diffs before commit (swallowed exceptions, deleted guards, fake mock tests, scope drift)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Shihab Miah" }]
+keywords = ["ai", "code-review", "git-diff", "static-analysis", "mcp", "claude-code", "pre-commit", "sarif"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Shihab-Miah/falsediff"
+Repository = "https://github.com/Shihab-Miah/falsediff"
+Issues = "https://github.com/Shihab-Miah/falsediff/issues"
+
+[project.scripts]
+falsediff = "falsediff.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["falsediff*"]

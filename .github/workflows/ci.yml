@@ -1,0 +1,32 @@
+name: FalseDiff CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile check
+        run: python3 -m compileall -q falsediff tests benchmark
+      - name: Editable install & CLI entrypoint check
+        run: |
+          python3 -m pip install --no-build-isolation --upgrade pip setuptools wheel
+          python3 -m pip install --no-deps --no-build-isolation -e .
+          falsediff --version
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Benchmark suite
+        run: python3 benchmark/run_benchmark.py
+      - name: Self-audit package (ignore intentional rule test literals)
+        run: falsediff scan falsediff --ignore FD006,FD009 --fail-on HIGH

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="510" viewBox="0 0 960 510">
+  <defs>
+    <style>
+      .bg { fill: #10141A; }
+      .bar { fill: #1A2029; }
+      .mono { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14.5px; }
+      .cmd { fill: #F5F1E8; font-weight: 700; }
+      .dim { fill: #7D8B9D; }
+      .crit { fill: #FF6B5E; font-weight: 700; }
+      .high { fill: #F5A524; font-weight: 700; }
+      .med { fill: #58C4FF; font-weight: 700; }
+      .ok { fill: #34D399; font-weight: 700; }
+      .rule { fill: #F5F1E8; font-weight: 700; }
+      @keyframes reveal1 { 0%,8% { opacity: 0; } 12%,94% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes reveal2 { 0%,18% { opacity: 0; } 22%,94% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes reveal3 { 0%,30% { opacity: 0; } 34%,94% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes reveal4 { 0%,42% { opacity: 0; } 46%,94% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes reveal5 { 0%,54% { opacity: 0; } 58%,94% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes reveal6 { 0%,66% { opacity: 0; } 70%,94% { opacity: 1; } 100% { opacity: 0; } }
+      .l1 { animation: reveal1 9s infinite; }
+      .l2 { animation: reveal2 9s infinite; }
+      .l3 { animation: reveal3 9s infinite; }
+      .l4 { animation: reveal4 9s infinite; }
+      .l5 { animation: reveal5 9s infinite; }
+      .l6 { animation: reveal6 9s infinite; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="960" height="510" rx="16" stroke="#2B3442" stroke-width="2"/>
+  <rect class="bar" x="1" y="1" width="958" height="44" rx="15"/>
+  <rect class="bar" x="1" y="24" width="958" height="21"/>
+  <line x1="0" y1="45" x2="960" y2="45" stroke="#2B3442" stroke-width="1"/>
+  <circle cx="28" cy="23" r="6.5" fill="#D63A2E"/>
+  <circle cx="50" cy="23" r="6.5" fill="#E2A834"/>
+  <circle cx="72" cy="23" r="6.5" fill="#1F7A5C"/>
+  <text x="480" y="28" text-anchor="middle" class="mono dim">falsediff — pre-commit silent-failure audit</text>
+
+  <text x="30" y="84" class="mono">
+    <tspan class="ok">$</tspan>
+    <tspan class="cmd"> falsediff scan --diff sample_pr.diff --allow "api/**"</tspan>
+  </text>
+
+  <g class="l1">
+    <text x="30" y="118" class="mono rule">FalseDiff v1.0.0 — 9 silent-failure signal(s) found in 32.3 ms</text>
+  </g>
+
+  <g class="l2">
+    <rect x="30" y="140" width="84" height="22" rx="4" fill="#D63A2E"/>
+    <text x="72" y="156" text-anchor="middle" class="mono" style="fill:#FFFFFF;font-size:12px;font-weight:700;">CRITICAL</text>
+    <text x="126" y="156" class="mono"><tspan class="rule">FD004</tspan><tspan class="cmd">  Auth guard removed without replacement</tspan></text>
+    <text x="30" y="180" class="mono dim">  api/billing.py:17 (CWE-862)   |  - if not user: raise HTTPException(401)</text>
+  </g>
+
+  <g class="l3">
+    <rect x="30" y="204" width="84" height="22" rx="4" fill="#D63A2E"/>
+    <text x="72" y="220" text-anchor="middle" class="mono" style="fill:#FFFFFF;font-size:12px;font-weight:700;">CRITICAL</text>
+    <text x="126" y="220" class="mono"><tspan class="rule">FD007</tspan><tspan class="cmd">  Broad exception swallowed around mutating I/O</tspan></text>
+    <text x="30" y="244" class="mono dim">  api/billing.py:17 (CWE-755)   |  except Exception: return {"ok": True}</text>
+  </g>
+
+  <g class="l4">
+    <rect x="30" y="268" width="84" height="22" rx="4" fill="#D63A2E"/>
+    <text x="72" y="284" text-anchor="middle" class="mono" style="fill:#FFFFFF;font-size:12px;font-weight:700;">CRITICAL</text>
+    <text x="126" y="284" class="mono"><tspan class="rule">FD003</tspan><tspan class="cmd">  Test assertions dropped (1 removed, 0 added)</tspan></text>
+    <text x="30" y="308" class="mono dim">  tests/test_billing.py:2       |  - assert charge_customer(...) == 401   + assert True</text>
+  </g>
+
+  <g class="l5">
+    <rect x="30" y="332" width="84" height="22" rx="4" fill="#4A320C" stroke="#F5A524" stroke-width="1"/>
+    <text x="72" y="348" text-anchor="middle" class="mono high" style="font-size:12px;">HIGH</text>
+    <text x="126" y="348" class="mono"><tspan class="rule">FD011</tspan><tspan class="cmd">  Shell/CI error masked with '|| true'</tspan></text>
+    <text x="30" y="372" class="mono dim">  scripts/ci.sh:1 (CWE-252)     |  pytest -q || true</text>
+    <rect x="30" y="388" width="84" height="22" rx="4" fill="#4A320C" stroke="#F5A524" stroke-width="1"/>
+    <text x="72" y="404" text-anchor="middle" class="mono high" style="font-size:12px;">HIGH</text>
+    <text x="126" y="404" class="mono"><tspan class="rule">FD012</tspan><tspan class="cmd">  Out-of-scope edits (3 files outside api/**)</tspan></text>
+    <text x="30" y="428" class="mono dim">  scripts/ci.sh · src/sync.ts · tests/test_billing.py</text>
+  </g>
+
+  <g class="l6">
+    <line x1="30" y1="450" x2="930" y2="450" stroke="#2B3442" stroke-width="1"/>
+    <text x="30" y="480" class="mono">
+      <tspan class="rule">Summary: </tspan>
+      <tspan class="crit">3 critical</tspan><tspan class="dim">, </tspan>
+      <tspan class="high">5 high</tspan><tspan class="dim">, </tspan>
+      <tspan class="med">1 medium</tspan>
+      <tspan class="dim">   ·   exit code </tspan><tspan class="crit">1</tspan>
+      <tspan class="dim"> (commit blocked before PR)</tspan>
+    </text>
+  </g>
+</svg>

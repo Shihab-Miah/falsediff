@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+*.zip
+assets/crop_check_preview.png
+LAUNCH_PLAYBOOK_JAN2027.md
+LAUNCH_DRAFTS_JAN2027.md
