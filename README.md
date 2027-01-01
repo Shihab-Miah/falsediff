@@ -7,6 +7,8 @@
   <img src="https://img.shields.io/badge/dependencies-0%20(stdlib)-1F7A5C?style=flat-square" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/MCP-stdio%20server-16181B?style=flat-square" alt="MCP Server">
   <img src="https://img.shields.io/badge/output-Terminal%20%7C%20JSON%20%7C%20SARIF-D63A2E?style=flat-square" alt="SARIF Support">
+  <a href="https://www.agensi.io/skills/falsediff-silent-ai-bug-diff-auditor"><img src="https://img.shields.io/badge/Agensi-Free_Skill-1F7A5C?style=flat-square" alt="Agensi Free Skill"></a>
+  <a href="https://www.agensi.io/skills/falsediff-pro-framework-qa-review-pack"><img src="https://img.shields.io/badge/Agensi_Pro-%249.00-E8AC30?style=flat-square" alt="Agensi Pro QA Pack"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-F5F1E8?style=flat-square" alt="MIT License"></a>
 </p>
 
